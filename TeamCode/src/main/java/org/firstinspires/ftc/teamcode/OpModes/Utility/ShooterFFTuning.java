@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.MainConfig;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,8 +22,8 @@ public class ShooterFFTuning extends LinearOpMode {
 
         servo.setPosition(0.36);
 
-        long convergeTime = 20000;
-        long waitTime = 20000;
+        long convergeTime = 15000;
+        long waitTime = 1000;
         for (double power = 0.1; power <= 1.0; power += 0.05)
         {
             telemetry.addData("Shooter power", power);
@@ -30,13 +32,14 @@ public class ShooterFFTuning extends LinearOpMode {
 
             sleep(convergeTime);
 
-            velocityList.add(motor.getVelocity());
-            telemetry.addData("Shooter velocity", motor.getVelocity());
+            velocityList.add(motor.getVelocity() * MainConfig.Shooter.Flywheel.anglePerCount);
+            telemetry.addData("Shooter velocity", motor.getVelocity() * MainConfig.Shooter.Flywheel.anglePerCount);
             telemetry.update();
-            motor.setPower(0.0);
 
             sleep(waitTime);
         }
+
+        motor.setPower(0.0);
 
         while (opModeIsActive()) {
             telemetry.addData("velocity list", velocityList);

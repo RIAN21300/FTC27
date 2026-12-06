@@ -48,16 +48,17 @@ public class MainRobot implements NextRobot {
 
     public void manual() {
         drivetrain.manual(gamepad1);
+        driver1.rightBumper().toggleOnTrue(intake.runToggle);
+        driver1.rightBumper().toggleOnTrue(transfer.runToggle);
 
-        driver1.rightBumper().toggleOnTrue(intake.runUntilCancel);
-        driver1.rightBumper().toggleOnTrue(transfer.runUntilCancel);
+        shooter.compression.run.schedule();
+        driver2.rightBumper().toggleOnTrue(shooter.flywheel.runToggle);
+        driver2.dpadUp().onTrue(shooter.compression.increasePosition);
+        driver2.dpadDown().onTrue(shooter.compression.decreasePosition);
     }
 
     @Override
     public void periodic() {
-        shooter.update(
-                gamepad2.leftBumperWasPressed(),
-                gamepad2.rightBumperWasPressed()
-        );
+
     }
 }

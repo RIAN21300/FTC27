@@ -18,7 +18,7 @@ public class Intake implements Mechanism {
         motor.setDirection(NextMotor.Direction.REVERSE);
     }
 
-    public final Command runUntilCancel = Command.build()
+    public final Command runToggle = Command.build()
             .setStart(() -> motor.setThrottle(MainConfig.Intake.power))
             .setEnd(endCondition -> motor.setThrottle(0.0))
             .requiring(motor);

@@ -14,7 +14,7 @@ public class Transfer implements Mechanism {
             MainConfig.Transfer.port
     );
 
-    public final Command runUntilCancel = Command.build()
+    public final Command runToggle = Command.build()
             .setStart(() -> motor.setThrottle(MainConfig.Transfer.power))
             .setEnd(endCondition -> motor.setThrottle(0.0))
             .requiring(motor);
