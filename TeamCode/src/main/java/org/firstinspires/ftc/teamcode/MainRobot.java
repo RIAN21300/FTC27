@@ -35,26 +35,33 @@ public class MainRobot implements NextRobot {
     private Gamepad gamepad1, gamepad2;
     private CommandGamepad driver1, driver2;
 
-    public void init(Gamepad _gamepad1, Gamepad _gamepad2) {
-        gamepad1 = _gamepad1;
-        gamepad2 = _gamepad2;
-        driver1 = new CommandGamepad(gamepad1);
-        driver2 = new CommandGamepad(gamepad2);
+    public void init(Gamepad gamepad1, Gamepad gamepad2) {
+        this.gamepad1 = gamepad1;
+        this.gamepad2 = gamepad2;
+        driver1 = new CommandGamepad(this.gamepad1);
+        driver2 = new CommandGamepad(this.gamepad2);
 
         drivetrain.init();
         shooter.init();
         intake.init();
+        transfer.init();
     }
 
     public void manual() {
         drivetrain.manual(gamepad1);
         driver1.rightBumper().toggleOnTrue(intake.runToggle);
-        driver1.rightBumper().toggleOnTrue(transfer.runToggle);
+        driver1.leftBumper().toggleOnTrue(transfer.runMotorToggle);
 
         shooter.compression.run.schedule();
+        shooter.turret.run.schedule();
+
         driver2.rightBumper().toggleOnTrue(shooter.flywheel.runToggle);
+        driver2.leftBumper().whileTrue(transfer.runServo);
+
         driver2.dpadUp().onTrue(shooter.compression.increasePosition);
         driver2.dpadDown().onTrue(shooter.compression.decreasePosition);
+        driver2.dpadLeft().onTrue(shooter.turret.decreasePhi);
+        driver2.dpadRight().onTrue(shooter.turret.increasePhi);
     }
 
     @Override
